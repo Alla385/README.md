@@ -13,6 +13,7 @@ class StudentsController extends Controller
     {
         // Загружаем студентов вместе с их городами
         $students = Student::with('city')->orderByDesc('created_at')->paginate(5);
+        $students->withPath('/students'); // <--- Исправляет пагинацию в Codespaces
         return view('students.index', compact('students'));
     }
 
@@ -33,7 +34,7 @@ class StudentsController extends Controller
         ]);
 
         Student::create($request->all());
-        return redirect()->route('students.index')->with('success', 'Student created successfully');
+        return redirect('/students')->with('success', 'Student created successfully');
     }
 
     public function show(Student $student)
@@ -58,12 +59,12 @@ class StudentsController extends Controller
         ]);
 
         $student->update($request->all());
-        return redirect()->route('students.index')->with('success', 'Student updated successfully');
+        return redirect('/students')->with('success', 'Student updated successfully');
     }
 
     public function destroy(Student $student)
     {
         $student->delete();
-        return redirect()->route('students.index')->with('success', 'Student deleted successfully');
+        return redirect('/students')->with('success', 'Student deleted successfully');
     }
 }

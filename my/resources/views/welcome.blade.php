@@ -12,12 +12,12 @@
         
         <div class="flex justify-center gap-6">
             <!-- Кнопка для студентов -->
-            <a href="{{ route('students.index') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg text-xl shadow-md transition">
+            <a href="/students" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg text-xl shadow-md transition">
                 Students Panel
             </a>
 
             <!-- Кнопка для городов -->
-            <a href="{{ route('cities.index') }}" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-lg text-xl shadow-md transition">
+            <a href="/cities" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-lg text-xl shadow-md transition">
                 Cities Panel
             </a>
         </div>
